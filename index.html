@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trade - অ্যাডমিন প্যানেল</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0088cc;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --background: #0a0a0a;
+            --card-bg: #121212;
+            --text: #e0e0e0;
+            --border: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #005580);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: #ffcc00;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .admin-info {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-card {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffcc00;
+            margin: 10px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            background: var(--dark);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 5px 15px;
+            border-radius: 10px;
+        }
+
+        .nav-item.active {
+            background: rgba(0, 136, 204, 0.2);
+        }
+
+        .nav-item i {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .content {
+            padding: 20px;
+            min-height: 500px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-success {
+            color: var(--success);
+            border-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, var(--primary), #00cc88, #0088cc) border-box;
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            animation: border-animation 3s linear infinite;
+        }
+
+        @keyframes border-animation {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: rgba(0, 0, 0, 0.2);
+            color: var(--primary);
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--dark);
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+            }
+            
+            .nav-item {
+                width: 33.33%;
+                margin-bottom: 10px;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>AI Trade - অ্যাডমিন প্যানেল</h1>
+            </div>
+            <div class="admin-info">
+                <div>
+                    <div>অ্যাডমিন</div>
+                    <div>Admin User</div>
+                </div>
+                <div>
+                    <div>লগইন সময়</div>
+                    <div>10:30 AM, 20 Nov 2023</div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div>মোট ইউজার</div>
+                    <div class="stat-value">1,250</div>
+                </div>
+                <div class="stat-card">
+                    <div>সক্রিয় ইউজার</div>
+                    <div class="stat-value">850</div>
+                </div>
+                <div class="stat-card">
+                    <div>আজকের আয়</div>
+                    <div class="stat-value">$525.75</div>
+                </div>
+                <div class="stat-card">
+                    <div>মোট ব্যালেন্স</div>
+                    <div class="stat-value">$12,580.50</div>
+                </div>
+            </div>
+        </header>
+
+        <nav>
+            <div class="nav-item active" data-target="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>ড্যাশবোর্ড</span>
+            </div>
+            <div class="nav-item" data-target="deposits">
+                <i class="fas fa-wallet"></i>
+                <span>ডিপোজিট</span>
+            </div>
+            <div class="nav-item" data-target="withdrawals">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>উইথড্র</span>
+            </div>
+            <div class="nav-item" data-target="tasks">
+                <i class="fas fa-tasks"></i>
+                <span>টাস্ক</span>
+            </div>
+            <div class="nav-item" data-target="vip">
+                <i class="fas fa-crown"></i>
+                <span>VIP প্ল্যান</span>
+            </div>
+        </nav>
+
+        <div class="content">
+            <!-- Dashboard Section -->
+            <div class="section active" id="dashboard">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-chart-bar"></i> সিস্টেম পরিসংখ্যান</h3>
+                    
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div>মোট ডিপোজিট</div>
+                            <div class="stat-value">$25,750.00</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>মোট উইথড্র</div>
+                            <div class="stat-value">$13,169.50</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>টাস্ক সম্পন্ন</div>
+                            <div class="stat-value">7,852</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>VIP সদস্য</div>
+                            <div class="stat-value">325</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-history"></i> সাম্প্রতিক কার্যক্রম</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ইউজার</th>
+                                <th>কার্যক্রম</th>
+                                <th>পরিমাণ</th>
+                                <th>সময়</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>user123</td>
+                                <td>ডিপোজিট</td>
+                                <td style="color: var(--success);">$50.00</td>
+                                <td>10:25 AM</td>
+                            </tr>
+                            <tr>
+                                <td>john_doe</td>
+                                <td>উইথড্র</td>
+                                <td style="color: var(--danger);">$20.00</td>
+                                <td>10:15 AM</td>
+                            </tr>
+                            <tr>
+                                <td>trader456</td>
+                                <td>টাস্ক সম্পন্ন</td>
+                                <td style="color: var(--success);">$2.50</td>
+                                <td>10:05 AM</td>
+                            </tr>
+                            <tr>
+                                <td>vip_user</td>
+                                <td>VIP প্ল্যান কিনুন</td>
+                                <td style="color: var(--success);">$20.00</td>
+                                <td>09:45 AM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Deposits Section -->
+            <div class="section" id="deposits">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-wallet"></i> ডিপোজিট Requests</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ইউজার</th>
+                                <th>পরিমাণ</th>
+                                <th>পদ্ধতি</th>
+                                <th>স্ট্যাটাস</th>
+                                <th>কার্যক্রম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>user123</td>
+                                <td>$50.00</td>
+                                <td>Bitcoin</td>
+                                <td><span style="color: var(--warning);">Pending</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-success">Approve</button>
+                                    <button class="btn btn-danger">Reject</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>trader456</td>
+                                <td>$100.00</td>
+                                <td>Perfect Money</td>
+                                <td><span style="color: var(--warning);">Pending</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-success">Approve</button>
+                                    <button class="btn btn-danger">Reject</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>vip_user</td>
+                                <td>$20.00</td>
+                                <td>Payeer</td>
+                                <td><span style="color: var(--success);">Approved</span></td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Withdrawals Section -->
+            <div class="section" id="withdrawals">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-money-bill-wave"></i> উইথড্র Requests</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ইউজার</th>
+                                <th>পরিমাণ</th>
+                                <th>পদ্ধতি</th>
+                                <th>ওয়ালেট</th>
+                                <th>স্ট্যাটাস</th>
+                                <th>কার্যক্রম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>john_doe</td>
+                                <td>$20.00</td>
+                                <td>Bitcoin</td>
+                                <td>1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</td>
+                                <td><span style="color: var(--warning);">Pending</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-success">Approve</button>
+                                    <button class="btn btn-danger">Reject</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>user123</td>
+                                <td>$30.00</td>
+                                <td>Perfect Money</td>
+                                <td>U12345678</td>
+                                <td><span style="color: var(--warning);">Pending</span></td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-success">Approve</button>
+                                    <button class="btn btn-danger">Reject</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>trader789</td>
+                                <td>$50.00</td>
+                                <td>Payeer</td>
+                                <td>P1000000</td>
+                                <td><span style="color: var(--success);">Paid</span></td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tasks Section -->
+            <div class="section" id="tasks">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-tasks"></i> টাস্ক ম্যানেজমেন্ট</h3>
+                    
+                    <div class="form-group">
+                        <label for="task-title">টাস্ক টাইটেল</label>
+                        <input type="text" class="form-control" id="task-title" placeholder="টাস্কের নাম">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="task-description">বিবরণ</label>
+                        <textarea class="form-control" id="task-description" rows="3" placeholder="টাস্কের বিস্তারিত বিবরণ"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="task-reward">পুরস্কার ($)</label>
+                        <input type="number" class="form-control" id="task-reward" placeholder="0.00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="task-duration">সময় (মিনিট)</label>
+                        <input type="number" class="form-control" id="task-duration" placeholder="10">
+                    </div>
+                    
+                    <button class="btn" style="width: 100%;">টাস্ক যোগ করুন</button>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-list"></i> সক্রিয় টাস্ক</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>টাস্ক</th>
+                                <th>পুরস্কার</th>
+                                <th>সময়</th>
+                                <th>কার্যক্রম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>টেলিগ্রাম চ্যানেল জয়েন করুন</td>
+                                <td>$1.50</td>
+                                <td>10 min</td>
+                                <td class="action-buttons">
+                                    <button class="btn">Edit</button>
+                                    <button class="btn btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>YouTube ভিডিও লাইক করুন</td>
+                                <td>$0.75</td>
+                                <td>5 min</td>
+                                <td class="action-buttons">
+                                    <button class="btn">Edit</button>
+                                    <button class="btn btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Facebook পেজ ফলো করুন</td>
+                                <td>$1.00</td>
+                                <td>8 min</td>
+                                <td class="action-buttons">
+                                    <button class="btn">Edit</button>
+                                    <button class="btn btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VIP Section -->
+            <div class="section" id="vip">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-crown"></i> VIP প্ল্যান ম্যানেজমেন্ট</h3>
+                    
+                    <div class="form-group">
+                        <label for="plan-name">প্ল্যান নাম</label>
+                        <input type="text" class="form-control" id="plan-name" placeholder="প্ল্যানের নাম">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="plan-price">মূল্য ($)</label>
+                        <input type="number" class="form-control" id="plan-price" placeholder="0.00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="plan-tasks">দৈনিক টাস্ক</label>
+                        <input type="number" class="form-control" id="plan-tasks" placeholder="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="plan-reward">টাস্ক পুরস্কার ($)</label>
+                        <input type="number" class="form-control" id="plan-reward" placeholder="0.00">
+                    </div>
+                    
+                    <button class="btn" style="width: 100%;">প্ল্যান যোগ করুন</button>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-list"></i> বর্তমান VIP প্ল্যান</h3>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>প্ল্যান</th>
+                                <th>মূল্য</th>
+                                <th>টাস্ক</th>
+                                <th>পুরস্কার</th>
+                                <th>কার্যক্রম</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>বেসিক প্ল্যান</td>
+                                <td>$5</td>
+                                <td>10</td>
+                                <td>$0.75</td>
+                                <td class="action-buttons">
+                                    <button class="btn">Edit</button>
+                                    <button class="btn btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>সিলভার প্ল্যান</td>
+                                <td>$10</td>
+                                <td>20</td>
+                                <td>$1.00</td>
+                                <td class="action-buttons">
+                                    <button class="btn">Edit</button>
+                                    <button class="btn btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>গোল্ড প্ল্যান</td>
+                                <td>$20</td>
+                                <td>40</td>
+                                <td>$1.25</td>
+                                <td class="action-buttons">
+                                    <button class="btn">Edit</button>
+                                    <button class="btn btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>AI Trade Admin Panel &copy; 2023. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation handling
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('.section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    
+                    // Remove active class from all nav items and sections
+                    navItems.forEach(navItem => navItem.classList.remove('active'));
+                    sections.forEach(section => section.classList.remove('active'));
+                    
+                    // Add active class to clicked nav item and corresponding section
+                    this.classList.add('active');
+                    document.getElementById(target).classList.add('active');
+                });
+            });
+            
+            // Simulate approve/reject buttons
+            const actionButtons = document.querySelectorAll('.btn-success, .btn-danger');
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const action = this.classList.contains('btn-success') ? 'Approved' : 'Rejected';
+                    const row = this.closest('tr');
+                    const statusCell = row.querySelector('td:nth-child(4)');
+                    
+                    statusCell.innerHTML = `<span style="color: ${action === 'Approved' ? 'var(--success)' : 'var(--danger)'};">${action}</span>`;
+                    
+                    const actionCell = row.querySelector('td:last-child');
+                    actionCell.innerHTML = '-';
+                    
+                    alert(`Request ${action.toLowerCase()} successfully!`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
